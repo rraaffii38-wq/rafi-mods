@@ -1,887 +1,610 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Free Fire Tournament Championship</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background: #090d16;
-            color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        .container {
-            position: relative;
-            width: 780px;
-            height: 520px;
-            background: #131b2e;
-            border-radius: 18px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-            overflow: hidden;
-            border: 1px solid rgba(0, 255, 204, 0.2);
-        }
-        
-        /* ================= AUTH SECTION ================= */
-        #auth-section {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 50;
-            background: #131b2e;
-        }
-        .form-box {
-            position: absolute;
-            top: 0; width: 50%; height: 100%;
-            display: flex; flex-direction: column; justify-content: center;
-            padding: 40px; transition: 0.6s ease-in-out;
-        }
-        .login-box { left: 0; z-index: 10; }
-        .register-box { right: 0; left: auto; z-index: 1; opacity: 0; pointer-events: none; }
-        .container.active .login-box { transform: translateX(100%); opacity: 0; pointer-events: none; }
-        .container.active .register-box { opacity: 1; pointer-events: auto; z-index: 10; }
-        h2 { color: #00ffcc; margin-bottom: 20px; font-size: 24px; text-align: center; }
-        .input-group { position: relative; margin-bottom: 15px; }
-        input, select {
-            width: 100%; padding: 12px 15px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: white; border-radius: 10px; outline: none; font-size: 14px;
-        }
-        input:focus, select:focus { border-color: #00ffcc; }
-        select option { background: #131b2e; color: white; }
-        .btn {
-            background: linear-gradient(135deg, #00ffcc, #00b386);
-            color: #090d16; border: none; padding: 12px; font-size: 15px;
-            border-radius: 10px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 10px;
-        }
-        .toggle-link { text-align: center; margin-top: 15px; font-size: 13px; color: #94a3b8; }
-        .toggle-link span { color: #00ffcc; cursor: pointer; font-weight: bold; }
-        .overlay-panel {
-            position: absolute; top: 0; left: 50%; width: 50%; height: 100%;
-            background: linear-gradient(135deg, #00b386, #003d2b);
-            z-index: 20; display: flex; flex-direction: column; justify-content: center;
-            align-items: center; text-align: center; padding: 40px; transition: 0.6s ease-in-out;
-            border-radius: 0 18px 18px 0;
-        }
-        .container.active .overlay-panel {
-            transform: translateX(-100%);
-            border-radius: 18px 0 0 18px;
-            background: linear-gradient(135deg, #0055ff, #001f66);
-        }
-        .overlay-panel h1 { font-size: 24px; margin-bottom: 10px; color: #fff; }
-        .overlay-panel p { font-size: 13px; color: #e2e8f0; line-height: 1.5; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<title>Rafi Downloader</title>
 
-        /* ================= DASHBOARD ================= */
-        #dashboard {
-            display: none; flex-direction: column; width: 100%; height: 100%; position: relative;
-        }
-        .app-header {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 12px 20px; font-size: 16px; font-weight: bold;
-            letter-spacing: 1px; color: #00ffcc; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            background: rgba(19, 27, 46, 0.8);
-        }
-        .wallet-badge {
-            background: rgba(0, 255, 204, 0.1); border: 1px solid #00ffcc;
-            padding: 4px 10px; border-radius: 20px; font-size: 12px; color: #00ffcc;
-            cursor: pointer; display: flex; align-items: center; gap: 5px;
-        }
-        .cards-container {
-            flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; padding-bottom: 75px;
-        }
-        .battle-card {
-            background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px; overflow: hidden; cursor: pointer; transition: 0.3s;
-        }
-        .battle-card:hover { border-color: #00ffcc; }
-        .card-img { width: 100%; height: 125px; object-fit: cover; }
-        .card-content { padding: 15px; display: flex; justify-content: space-between; align-items: center; }
-        .card-title { font-size: 16px; font-weight: bold; color: #ffffff; }
-        .card-matches { font-size: 13px; color: #00ffcc; font-weight: 600; }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        /* ================= MATCH LIST & OTHER VIEWS ================= */
-        .sub-view {
-            display: none; flex-direction: column; width: 100%; height: 100%;
-            padding: 20px; overflow-y: auto; position: relative; padding-bottom: 70px;
-        }
-        .view-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
-        .back-btn {
-            background: transparent; border: 1px solid rgba(255, 255, 255, 0.2);
-            color: #94a3b8; padding: 6px 14px; border-radius: 8px; cursor: pointer; font-size: 12px;
-        }
-        .match-card {
-            background: #ffffff; color: #111; border-radius: 12px; padding: 12px;
-            margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-        }
-        .match-top { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
-        .match-top img { width: 70px; height: 40px; border-radius: 6px; object-fit: cover; }
-        .match-info h4 { font-size: 13px; color: #111; font-weight: bold; }
-        .match-info span { font-size: 10px; color: #d9534f; font-weight: 600; }
-        .match-stats {
-            display: grid; grid-template-columns: repeat(3, 1fr); text-align: center;
-            background: #f8f9fa; padding: 8px; border-radius: 8px; margin-bottom: 8px; font-size: 11px; color: #333; font-weight: bold;
-        }
-        .match-stats small { display: block; font-size: 9px; color: #666; font-weight: normal; }
-        .room-details-box {
-            background: #eef2f5; border: 1px dashed #00b386; border-radius: 6px;
-            padding: 8px; margin-bottom: 8px; font-size: 11px; color: #111;
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        .room-details-box span b { color: #d9534f; }
-        .slot-info-row { display: flex; justify-content: space-between; font-size: 11px; color: #555; margin-bottom: 6px; font-weight: 600; }
-        .progress-bar { width: 100%; height: 6px; background: #e0e0e0; border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
-        .progress-fill { height: 100%; background: #28a745; width: 0%; transition: width 0.3s ease; }
-        .match-action-btn {
-            background: #28a745; color: white; border: none; width: 100%;
-            padding: 8px; border-radius: 6px; font-weight: bold; font-size: 12px; cursor: pointer; text-align: center;
-        }
-        .match-action-btn.started { background: #ffc107; color: #000; }
-        .match-action-btn.full { background: #d9534f; color: white; cursor: not-allowed; }
-        .no-element { text-align: center; color: #94a3b8; margin-top: 50px; font-size: 14px; }
+body {
+    background: #080b14;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
 
-        /* ================= MODALS ================= */
-        .modal-overlay {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(5, 8, 15, 0.85); backdrop-filter: blur(5px);
-            display: none; justify-content: center; align-items: center; z-index: 100;
-        }
-        .modal-card {
-            background: #182238; border: 1px solid rgba(0, 255, 204, 0.3);
-            border-radius: 16px; width: 95%; max-width: 480px; padding: 25px; max-height: 95vh; overflow-y: auto;
-        }
-        .modal-header-row {
-            display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-bottom: 15px;
-        }
-        .modal-title { font-size: 16px; color: #00ffcc; font-weight: bold; }
-        .modal-back-icon {
-            background: transparent; border: 1px solid rgba(255,255,255,0.2);
-            color: #94a3b8; font-size: 12px; padding: 4px 10px; border-radius: 6px; cursor: pointer;
-        }
-        .modal-body { font-size: 13px; color: #e2e8f0; line-height: 1.6; margin-bottom: 15px; }
-        .modal-close-btn {
-            background: linear-gradient(135deg, #00ffcc, #00b386); color: #090d16;
-            border: none; padding: 10px; width: 100%; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 14px;
-        }
-        .squad-input-group { margin-bottom: 12px; }
-        .squad-input-group label { display: block; font-size: 12px; color: #00ffcc; margin-bottom: 4px; font-weight: 600; }
-        .squad-input-group input { padding: 10px 12px; font-size: 13px; }
+header {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #202638;
+}
 
-        /* ================= BOTTOM NAVIGATION ================= */
-        .bottom-nav {
-            position: absolute; bottom: 0; left: 0; width: 100%; height: 60px;
-            background: #0f172a; border-top: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex; justify-content: space-around; align-items: center; z-index: 40;
-        }
-        .nav-item { display: flex; flex-direction: column; align-items: center; cursor: pointer; color: #94a3b8; font-size: 10px; }
-        .nav-item.active { color: #00ffcc; }
-        .nav-item span.icon { font-size: 16px; margin-bottom: 2px; }
-    </style>
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #8b7bff;
+}
+
+.logo span {
+    color: white;
+}
+
+.status {
+    color: #55e6a5;
+    font-size: 12px;
+}
+
+main {
+    max-width: 750px;
+    margin: 65px auto;
+    padding: 20px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 13px;
+}
+
+.hero h1 span {
+    color: #8b7bff;
+}
+
+.hero p {
+    color: #929bad;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.downloader {
+    background: #111725;
+    border: 1px solid #273149;
+    padding: 25px;
+    border-radius: 18px;
+}
+
+.input-title {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: #c6cce0;
+}
+
+.input-box {
+    display: flex;
+    background: #090e1a;
+    border: 1px solid #343e56;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.input-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 16px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 14px;
+}
+
+.input-box button {
+    background: #7865ff;
+    color: white;
+    border: none;
+    padding: 0 18px;
+    cursor: pointer;
+}
+
+.download-btn {
+    width: 100%;
+    margin-top: 17px;
+    padding: 16px;
+    background: linear-gradient(90deg,#725cff,#a05cff);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.preview {
+    display: none;
+    margin-top: 22px;
+    background: #090e1a;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.preview video {
+    width: 100%;
+    max-height: 350px;
+    border-radius: 9px;
+    background: black;
+}
+
+.details {
+    margin-top: 12px;
+    color: #b9c1d4;
+    font-size: 13px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.progress-area {
+    display: none;
+    margin-top: 18px;
+}
+
+.progress-bg {
+    height: 8px;
+    background: #283149;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #8b7bff;
+    transition: width .2s;
+}
+
+.progress-text {
+    color: #aeb8ca;
+    font-size: 12px;
+    margin-top: 9px;
+}
+
+.message {
+    color: #aeb8ca;
+    font-size: 13px;
+    margin-top: 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.feature {
+    background: #111725;
+    border: 1px solid #273149;
+    padding: 18px 10px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.feature .icon {
+    font-size: 25px;
+    margin-bottom: 9px;
+}
+
+.feature h3 {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.feature p {
+    font-size: 11px;
+    color: #8c96aa;
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #778197;
+    font-size: 12px;
+}
+
+@media(max-width:550px) {
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .input-box {
+        flex-direction: column;
+    }
+
+    .input-box button {
+        padding: 13px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        margin-top: 35px;
+    }
+}
+</style>
 </head>
+
 <body>
 
-    <div class="container" id="mainContainer">
-        
-        <!-- ================= AUTH SECTION ================= -->
-        <div id="auth-section">
-            <div class="form-box login-box">
-                <h2>Member Login</h2>
-                <div class="input-group"><input type="email" id="loginEmail" placeholder="Email Address"></div>
-                <div class="input-group"><input type="password" id="loginPassword" placeholder="Password"></div>
-                <button class="btn" id="loginBtn">Login</button>
-                <div class="toggle-link">Don't have an account? <span id="toRegister">Sign up</span></div>
-            </div>
+<header>
+    <div class="logo">RAFI <span>DOWNLOADER</span></div>
+    <div class="status">● ONLINE</div>
+</header>
 
-            <div class="form-box register-box">
-                <h2>Create Account</h2>
-                <div class="input-group"><input type="text" id="regUsername" placeholder="Username"></div>
-                <div class="input-group"><input type="email" id="regEmail" placeholder="Email Address"></div>
-                <div class="input-group"><input type="password" id="regPassword" placeholder="Password"></div>
-                <button class="btn" id="regAuthBtn">Register</button>
-                <div class="toggle-link">Already have an account? <span id="toLogin">Login</span></div>
-            </div>
+<main>
 
-            <div class="overlay-panel">
-                <h1 id="overlayTitle">WELCOME BACK!</h1>
-                <p id="overlayDesc">Hope you and your family have a great day ahead.</p>
-            </div>
-        </div>
-
-        <!-- ================= DASHBOARD ================= -->
-        <div id="dashboard">
-            <div class="app-header">
-                <span>FF CHAMPIONSHIP</span>
-                <div class="wallet-badge" onclick="openWalletModal()">
-                    <span>💰</span> <span id="userBalanceDisplay">৳ 0</span>
-                </div>
-            </div>
-            <div class="cards-container">
-                <div class="battle-card" onclick="openMatchList('BR Match')">
-                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600" class="card-img" alt="BR">
-                    <div class="card-content">
-                        <div class="card-title">BR MATCH</div>
-                        <div class="card-matches">Active Matches</div>
-                    </div>
-                </div>
-                <div class="battle-card" onclick="openMatchList('Clash Squad')">
-                    <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=600" class="card-img" alt="CS">
-                    <div class="card-content">
-                        <div class="card-title">CLASH SQUAD</div>
-                        <div class="card-matches">Active Matches</div>
-                    </div>
-                </div>
-            </div>
-            <div class="bottom-nav">
-                <div class="nav-item" onclick="openWalletModal()"><span class="icon">💳</span><span>Wallet</span></div>
-                <div class="nav-item active" onclick="goHome()"><span class="icon">🎮</span><span>Play</span></div>
-                <div class="nav-item" onclick="openMyMatches()"><span class="icon">📋</span><span>My Match</span></div>
-                <div class="nav-item" onclick="openResultsView()"><span class="icon">📈</span><span>Results</span></div>
-                <div class="nav-item" onclick="showProfileInfo()"><span class="icon">👤</span><span>Profile</span></div>
-            </div>
-        </div>
-
-        <!-- MATCH LIST VIEW -->
-        <div id="match-list-view" class="sub-view">
-            <div class="view-header">
-                <button class="back-btn" onclick="goHome()">← Back</button>
-                <h3 id="matchCategoryTitle" style="color: #00ffcc; font-size: 15px;">MATCHES</h3>
-                <div style="width: 40px;"></div>
-            </div>
-            <div id="matchCardsContainer"></div>
-            <div class="bottom-nav">
-                <div class="nav-item" onclick="openWalletModal()"><span class="icon">💳</span><span>Wallet</span></div>
-                <div class="nav-item active" onclick="goHome()"><span class="icon">🎮</span><span>Play</span></div>
-                <div class="nav-item" onclick="openMyMatches()"><span class="icon">📋</span><span>My Match</span></div>
-                <div class="nav-item" onclick="openResultsView()"><span class="icon">📈</span><span>Results</span></div>
-                <div class="nav-item" onclick="showProfileInfo()"><span class="icon">👤</span><span>Profile</span></div>
-            </div>
-        </div>
-
-        <!-- MY MATCH VIEW -->
-        <div id="my-matches-view" class="sub-view">
-            <div class="view-header">
-                <button class="back-btn" onclick="goHome()">← Back</button>
-                <h3 style="color: #00ffcc; font-size: 15px;">MY JOINED MATCHES</h3>
-                <div style="width: 40px;"></div>
-            </div>
-            <div id="myMatchesContainer"></div>
-            <div class="bottom-nav">
-                <div class="nav-item" onclick="openWalletModal()"><span class="icon">💳</span><span>Wallet</span></div>
-                <div class="nav-item" onclick="goHome()"><span class="icon">🎮</span><span>Play</span></div>
-                <div class="nav-item active" onclick="openMyMatches()"><span class="icon">📋</span><span>My Match</span></div>
-                <div class="nav-item" onclick="openResultsView()"><span class="icon">📈</span><span>Results</span></div>
-                <div class="nav-item" onclick="showProfileInfo()"><span class="icon">👤</span><span>Profile</span></div>
-            </div>
-        </div>
-
-        <!-- RESULTS VIEW (ADMIN EDITABLE) -->
-        <div id="results-view" class="sub-view">
-            <div class="view-header">
-                <button class="back-btn" onclick="goHome()">← Back</button>
-                <h3 style="color: #00ffcc; font-size: 15px;">TOURNAMENT RESULTS</h3>
-                <div style="width: 40px;"></div>
-            </div>
-            
-            <!-- Admin Customizer Box -->
-            <div style="background: rgba(0,255,204,0.05); border: 1px solid rgba(0,255,204,0.3); border-radius: 10px; padding: 12px; margin-bottom: 15px;">
-                <h4 style="color: #00ffcc; font-size: 13px; margin-bottom: 8px;">👑 Set Winner (Admin Control)</h4>
-                <div class="squad-input-group" style="margin-bottom: 8px;">
-                    <label>Select Match</label>
-                    <select id="resultMatchSelect">
-                        <option value="1">Squad Paid Championship | Mobile</option>
-                        <option value="2">CS Custom Paid | Mobile</option>
-                    </select>
-                </div>
-                <div class="squad-input-group" style="margin-bottom: 8px;">
-                    <label>Winner Team / Player Name</label>
-                    <input type="text" id="customWinnerInput" placeholder="Enter Winner Name (e.g. TG-19 SQUAD)">
-                </div>
-                <button class="modal-close-btn" style="padding: 6px; font-size: 12px;" onclick="saveCustomWinner()">Publish Winner</button>
-            </div>
-
-            <div id="resultsContainer"></div>
-
-            <div class="bottom-nav">
-                <div class="nav-item" onclick="openWalletModal()"><span class="icon">💳</span><span>Wallet</span></div>
-                <div class="nav-item" onclick="goHome()"><span class="icon">🎮</span><span>Play</span></div>
-                <div class="nav-item" onclick="openMyMatches()"><span class="icon">📋</span><span>My Match</span></div>
-                <div class="nav-item active" onclick="openResultsView()"><span class="icon">📈</span><span>Results</span></div>
-                <div class="nav-item" onclick="showProfileInfo()"><span class="icon">👤</span><span>Profile</span></div>
-            </div>
-        </div>
-
-        <!-- WALLET MODAL -->
-        <div class="modal-overlay" id="walletModal">
-            <div class="modal-card">
-                <div class="modal-header-row">
-                    <div class="modal-title">💳 My Wallet</div>
-                    <button class="modal-back-icon" onclick="closeWalletModal()">✕ Close</button>
-                </div>
-                <div class="modal-body" style="text-align:center;">
-                    <p style="font-size:13px; color:#94a3b8;">Available Balance</p>
-                    <h2 id="walletModalBalance" style="color:#00ffcc; margin:5px 0 15px 0;">৳ 0</h2>
-                    <div class="squad-input-group" style="text-align:left;">
-                        <label>Add Money (Simulated)</label>
-                        <input type="number" id="addAmountInput" placeholder="Enter amount (e.g. 50)" style="margin-bottom:8px;">
-                    </div>
-                </div>
-                <button class="modal-close-btn" onclick="addMoneyToWallet()">Deposit Money</button>
-            </div>
-        </div>
-
-        <!-- DYNAMIC JOIN MODAL -->
-        <div class="modal-overlay" id="squadModal">
-            <div class="modal-card">
-                <div class="modal-header-row">
-                    <div class="modal-title" id="modalTitleText">⚔️ Enter Details</div>
-                    <button class="modal-back-icon" onclick="closeSquadModal()">← Back</button>
-                </div>
-                <div class="modal-body">
-                    <p id="modalFeeInfo" style="color:#00ffcc; margin-bottom:12px; font-weight:bold;"></p>
-                    <div class="squad-input-group" id="teamNameGroup">
-                        <label>Team Name</label>
-                        <input type="text" id="modalTeamName" placeholder="Enter Team Name">
-                    </div>
-                    <div id="squadInputsContainer"></div>
-                </div>
-                <button class="modal-close-btn" id="submitSquadBtn">Confirm & Join</button>
-            </div>
-        </div>
-
-        <!-- PROFILE MODAL -->
-        <div class="modal-overlay" id="profileModal">
-            <div class="modal-card">
-                <div class="modal-header-row">
-                    <div class="modal-title">👤 User Profile</div>
-                    <button class="modal-back-icon" onclick="closeProfileModal()">✕ Close</button>
-                </div>
-                <div class="modal-body" id="modalBodyContent">Loading...</div>
-            </div>
-        </div>
-
+    <div class="hero">
+        <h1>Video <span>Downloader</span></h1>
+        <p>
+            Paste your video URL and download your video easily.
+            Fast, simple and free.
+        </p>
     </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    <section class="downloader">
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyBhWJnNmnVwHMCRweBUMGInwUZTd0zFlzk",
-            authDomain: "championship-60618.firebaseapp.com",
-            projectId: "championship-60618",
-            storageBucket: "championship-60618.firebasestorage.app",
-            messagingSenderId: "833536881278",
-            appId: "1:833536881278:web:dce508d00bcf5718309e2f"
-        };
+        <div class="input-title">Enter Video URL</div>
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        
-        // Ensure local persistence so user stays logged in automatically
-        setPersistence(auth, browserLocalPersistence).catch((error) => {
-            console.error("Auth persistence error:", error);
+        <div class="input-box">
+            <input
+                type="url"
+                id="videoURL"
+                placeholder="Paste your video URL here..."
+            >
+            <button onclick="pasteURL()">PASTE</button>
+        </div>
+
+        <button class="download-btn" id="downloadBtn"
+                onclick="startDownload()">
+            ↓ DOWNLOAD VIDEO
+        </button>
+
+        <div class="preview" id="preview">
+
+            <video id="videoPlayer" controls playsinline></video>
+
+            <div class="details">
+                <div id="fileName">File: Unknown</div>
+                <div id="fileSize">Size: Checking...</div>
+                <div id="fileType">Type: Unknown</div>
+            </div>
+
+        </div>
+
+        <div class="progress-area" id="progressArea">
+            <div class="progress-bg">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="progress-text" id="progressText">
+                Preparing download...
+            </div>
+        </div>
+
+        <div class="message" id="message">
+            Supports direct video links such as MP4, WebM and MOV.
+        </div>
+
+    </section>
+
+    <section class="features">
+
+        <div class="feature">
+            <div class="icon">⚡</div>
+            <h3>Fast Download</h3>
+            <p>Download supported videos easily.</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon">🎬</div>
+            <h3>Video Preview</h3>
+            <p>Preview your video before downloading.</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon">🔒</div>
+            <h3>Simple & Private</h3>
+            <p>No account or login required.</p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Rafi Downloader. All Rights Reserved.
+</footer>
+
+<script>
+
+const urlInput = document.getElementById("videoURL");
+const preview = document.getElementById("preview");
+const player = document.getElementById("videoPlayer");
+const message = document.getElementById("message");
+const downloadBtn = document.getElementById("downloadBtn");
+
+let currentURL = "";
+let currentName = "video";
+let currentSize = 0;
+let downloadController = null;
+
+function setMessage(text, color) {
+    message.textContent = text;
+    message.style.color = color || "#aeb8ca";
+}
+
+function formatSize(bytes) {
+    if (!bytes) return "Unknown";
+
+    const units = ["Bytes", "KB", "MB", "GB"];
+    let i = 0;
+
+    while (bytes >= 1024 && i < units.length - 1) {
+        bytes /= 1024;
+        i++;
+    }
+
+    return bytes.toFixed(2) + " " + units[i];
+}
+
+function getURL() {
+    try {
+        const url = new URL(urlInput.value.trim());
+
+        if (!["http:", "https:"].includes(url.protocol)) {
+            return null;
+        }
+
+        return url.href;
+    } catch (e) {
+        return null;
+    }
+}
+
+async function pasteURL() {
+    try {
+        urlInput.value = await navigator.clipboard.readText();
+        setMessage("URL pasted successfully!", "#55e6a5");
+        loadPreview();
+    } catch (e) {
+        setMessage("Please paste your URL manually.");
+    }
+}
+
+async function loadPreview() {
+
+    const url = getURL();
+
+    if (!url) {
+        setMessage("Please enter a valid video URL.", "#ff7777");
+        return;
+    }
+
+    currentURL = url;
+
+    const pathname = new URL(url).pathname;
+    currentName = decodeURIComponent(
+        pathname.split("/").pop() || "video"
+    );
+
+    if (!/\.(mp4|webm|mov|m4v|ogv)$/i.test(currentName)) {
+        currentName = "video";
+    }
+
+    player.src = url;
+    preview.style.display = "block";
+
+    document.getElementById("fileName").textContent =
+        "File: " + currentName;
+
+    document.getElementById("fileSize").textContent =
+        "Size: Checking...";
+
+    document.getElementById("fileType").textContent =
+        "Type: Checking...";
+
+    setMessage("Loading video preview...");
+
+    try {
+        const response = await fetch(url, {
+            method: "HEAD"
         });
 
-        const mainContainer = document.getElementById('mainContainer');
-        const overlayTitle = document.getElementById('overlayTitle');
-        const overlayDesc = document.getElementById('overlayDesc');
+        if (!response.ok) {
+            throw new Error("Metadata unavailable");
+        }
 
-        document.getElementById('toRegister').addEventListener('click', () => {
-            mainContainer.classList.add('active');
-            overlayTitle.innerText = "HELLO FRIEND!";
-            overlayDesc.innerText = "Enter your personal details and start your epic tournament journey with us.";
+        const size = response.headers.get("content-length");
+        const type = response.headers.get("content-type");
+
+        currentSize = Number(size) || 0;
+
+        document.getElementById("fileSize").textContent =
+            "Size: " + formatSize(currentSize);
+
+        document.getElementById("fileType").textContent =
+            "Type: " + (type || "Unknown");
+
+        setMessage("Video information loaded.", "#55e6a5");
+
+    } catch (e) {
+        document.getElementById("fileSize").textContent =
+            "Size: Not available";
+
+        document.getElementById("fileType").textContent =
+            "Type: Not available";
+
+        setMessage(
+            "Preview attempted. Server may block metadata access."
+        );
+    }
+}
+
+async function startDownload() {
+
+    const url = getURL();
+
+    if (!url) {
+        setMessage("Please enter a valid video URL.", "#ff7777");
+        return;
+    }
+
+    currentURL = url;
+
+    downloadBtn.disabled = true;
+    downloadBtn.textContent = "DOWNLOADING...";
+
+    const progressArea = document.getElementById("progressArea");
+    const progressBar = document.getElementById("progressBar");
+    const progressText = document.getElementById("progressText");
+
+    progressArea.style.display = "block";
+    progressBar.style.width = "0%";
+
+    setMessage("Connecting to video server...");
+
+    downloadController = new AbortController();
+
+    try {
+
+        const response = await fetch(url, {
+            signal: downloadController.signal
         });
 
-        document.getElementById('toLogin').addEventListener('click', () => {
-            mainContainer.classList.remove('active');
-            overlayTitle.innerText = "WELCOME BACK!";
-            overlayDesc.innerText = "Hope you and your family have a great day ahead.";
-        });
-
-        document.getElementById('regAuthBtn').addEventListener('click', async () => {
-            const username = document.getElementById('regUsername').value.trim();
-            const email = document.getElementById('regEmail').value.trim();
-            const password = document.getElementById('regPassword').value;
-            
-            if(!username || !email || !password) { alert("Please fill in all fields!"); return; }
-            try {
-                const cred = await createUserWithEmailAndPassword(auth, email, password);
-                await updateProfile(cred.user, { displayName: username });
-                localStorage.setItem("username_" + email, username);
-                localStorage.setItem("balance_" + email, 100); 
-                alert("Account created successfully! Please login.");
-                document.getElementById('toLogin').click();
-            } catch(e) { alert("Registration Error: " + e.message); }
-        });
-
-        document.getElementById('loginBtn').addEventListener('click', async () => {
-            const email = document.getElementById('loginEmail').value.trim();
-            const pass = document.getElementById('loginPassword').value;
-            
-            if(!email || !pass) { alert("Please enter email and password!"); return; }
-            try {
-                await signInWithEmailAndPassword(auth, email, pass);
-            } catch(e) { alert("Login Failed: " + e.message); }
-        });
-
-        let matchesData = [
-            {
-                id: 1,
-                category: "BR Match",
-                title: "Squad Paid Championship | Mobile",
-                startTime: "2026-09-20T15:00:00", 
-                winPrize: "400 TK",
-                entryFee: 50,
-                perKill: "5 TK",
-                map: "Bermuda",
-                version: "MOBILE",
-                maxSlots: 12,
-                slotType: "Teams",
-                roomId: "9876543",
-                roomPass: "1234",
-                matchVersion: 3
-            },
-            {
-                id: 2,
-                category: "Clash Squad",
-                title: "CS Custom Paid | Mobile",
-                startTime: "2026-09-20T15:00:00", 
-                winPrize: "200 TK",
-                entryFee: 20,
-                perKill: "10 TK",
-                map: "Kalahari",
-                version: "MOBILE",
-                maxSlots: 8,
-                slotType: "Players",
-                roomId: "8885552",
-                roomPass: "5678",
-                matchVersion: 3
-            }
-        ];
-
-        let joinedMatches = JSON.parse(localStorage.getItem("joined_matches")) || {};
-        let matchJoinedCounts = JSON.parse(localStorage.getItem("match_joined_counts")) || { 1: 0, 2: 0 };
-        let storedMatchVersions = JSON.parse(localStorage.getItem("match_versions")) || {};
-        let customWinners = JSON.parse(localStorage.getItem("custom_winners")) || { 1: "Yet to be announced", 2: "Yet to be announced" };
-
-        matchesData.forEach(match => {
-            if (storedMatchVersions[match.id] !== match.matchVersion) {
-                joinedMatches[match.id] = false;
-                storedMatchVersions[match.id] = match.matchVersion;
-            }
-        });
-        localStorage.setItem("joined_matches", JSON.stringify(joinedMatches));
-        localStorage.setItem("match_versions", JSON.stringify(storedMatchVersions));
-
-        function getUserBalance() {
-            if (!auth.currentUser) return 0;
-            const email = auth.currentUser.email;
-            let bal = localStorage.getItem("balance_" + email);
-            if(bal === null) {
-                bal = 100; 
-                localStorage.setItem("balance_" + email, bal);
-            }
-            return parseFloat(bal);
+        if (!response.ok) {
+            throw new Error("Server error: " + response.status);
         }
 
-        function updateUserBalance(newBal) {
-            if (!auth.currentUser) return;
-            const email = auth.currentUser.email;
-            localStorage.setItem("balance_" + email, newBal);
-            document.getElementById('userBalanceDisplay').innerText = `৳ ${newBal}`;
-            document.getElementById('walletModalBalance').innerText = `৳ ${newBal}`;
+        const contentType =
+            response.headers.get("content-type") || "";
+
+        if (
+            contentType.includes("text/html") ||
+            contentType.includes("application/json")
+        ) {
+            throw new Error(
+                "This URL does not appear to be a direct video file."
+            );
         }
 
-        window.openWalletModal = function() {
-            document.getElementById('walletModalBalance').innerText = `৳ ${getUserBalance()}`;
-            document.getElementById('walletModal').style.display = 'flex';
-        }
-        window.closeWalletModal = function() {
-            document.getElementById('walletModal').style.display = 'none';
-        }
+        const total = Number(
+            response.headers.get("content-length")
+        ) || 0;
 
-        window.addMoneyToWallet = function() {
-            let amt = parseFloat(document.getElementById('addAmountInput').value);
-            if(isNaN(amt) || amt <= 0) {
-                alert("Please enter a valid amount!");
-                return;
-            }
-            let currentBal = getUserBalance();
-            let updatedBal = currentBal + amt;
-            updateUserBalance(updatedBal);
-            alert(`Successfully added ৳ ${amt} to your wallet!`);
-            document.getElementById('addAmountInput').value = '';
-            closeWalletModal();
-        }
+        const reader = response.body.getReader();
 
-        window.openMatchList = function(category) {
-            document.getElementById('dashboard').style.display = 'none';
-            hideAllSubViews();
-            document.getElementById('match-list-view').style.display = 'flex';
-            document.getElementById('matchCategoryTitle').innerText = category.toUpperCase() + "S";
-            renderMatches(category);
-        }
+        let received = 0;
+        let chunks = [];
 
-        window.openMyMatches = function() {
-            document.getElementById('dashboard').style.display = 'none';
-            hideAllSubViews();
-            document.getElementById('my-matches-view').style.display = 'flex';
-            renderMyMatches();
-        }
+        while (true) {
 
-        window.openResultsView = function() {
-            document.getElementById('dashboard').style.display = 'none';
-            hideAllSubViews();
-            document.getElementById('results-view').style.display = 'flex';
-            renderResults();
-        }
+            const result = await reader.read();
 
-        window.goHome = function() {
-            hideAllSubViews();
-            document.getElementById('dashboard').style.display = 'flex';
-        }
+            if (result.done) break;
 
-        function hideAllSubViews() {
-            document.getElementById('match-list-view').style.display = 'none';
-            document.getElementById('my-matches-view').style.display = 'none';
-            document.getElementById('results-view').style.display = 'none';
-        }
+            chunks.push(result.value);
+            received += result.value.length;
 
-        function renderMatches(category) {
-            const container = document.getElementById('matchCardsContainer');
-            container.innerHTML = '';
-            
-            const now = new Date().getTime();
-            let activeCount = 0;
+            if (total > 0) {
 
-            matchesData.forEach(match => {
-                if(match.category !== category) return;
-                activeCount++;
+                const percent = Math.min(
+                    100,
+                    Math.round((received / total) * 100)
+                );
 
-                const matchTime = new Date(match.startTime).getTime();
-                const diffTime = matchTime - now;
-                const isJoined = joinedMatches[match.id];
-                const tenMinutes = 10 * 60 * 1000;
-                
-                let currentJoined = matchJoinedCounts[match.id] || 0;
-                let percent = (currentJoined / match.maxSlots) * 100;
-                let isFull = currentJoined >= match.maxSlots;
+                progressBar.style.width = percent + "%";
 
-                let roomInfoHTML = '';
-                if (diffTime <= tenMinutes && isJoined) {
-                    roomInfoHTML = `
-                        <div class="room-details-box">
-                            <span>Room ID: <b>${match.roomId}</b></span>
-                            <span>Pass: <b>${match.roomPass}</b></span>
-                        </div>
-                    `;
-                } else {
-                    roomInfoHTML = `
-                        <div class="room-details-box">
-                            <span>Room ID: <b>?</b></span>
-                            <span>Pass: <b>?</b></span>
-                        </div>
-                    `;
-                }
+                progressText.textContent =
+                    percent + "% • " +
+                    formatSize(received) + " / " +
+                    formatSize(total);
 
-                let actionButtonHTML = '';
-                if (diffTime <= 0) {
-                    actionButtonHTML = `<button class="match-action-btn started">Match Started</button>`;
-                } else if (isJoined) {
-                    actionButtonHTML = `<button class="match-action-btn" style="background:#17a2b8;" id="timer_${match.id}">Loading Timer...</button>`;
-                } else if (isFull) {
-                    actionButtonHTML = `<button class="match-action-btn full">SLOT FULL</button>`;
-                } else {
-                    actionButtonHTML = `<button class="match-action-btn" onclick="handleJoinClick(${match.id}, '${match.category}')">JOIN MATCH (৳ ${match.entryFee})</button>`;
-                }
-
-                container.innerHTML += `
-                    <div class="match-card">
-                        <div class="match-top">
-                            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=200" alt="game">
-                            <div class="match-info">
-                                <h4>${match.title}</h4>
-                                <span>${new Date(match.startTime).toLocaleString()}</span>
-                            </div>
-                        </div>
-                        <div class="match-stats">
-                            <div>${match.winPrize}<small>WIN PRIZE</small></div>
-                            <div>৳ ${match.entryFee}<small>ENTRY FEE</small></div>
-                            <div>${match.perKill}<small>PER KILL</small></div>
-                        </div>
-                        <div style="font-size:10px; color:#555; margin-bottom: 5px; display:flex; justify-content:space-between;">
-                            <span>Map: <b>${match.map}</b></span>
-                            <span>Version: <b>${match.version}</b></span>
-                        </div>
-                        <div class="slot-info-row">
-                            <span>${match.slotType} Joined</span>
-                            <span>${currentJoined} / ${match.maxSlots}</span>
-                        </div>
-                        <div class="progress-bar"><div class="progress-fill" style="width: ${percent}%;"></div></div>
-                        ${roomInfoHTML}
-                        ${actionButtonHTML}
-                    </div>
-                `;
-            });
-
-            if (activeCount === 0) {
-                container.innerHTML = `<div class="no-element">No matches available</div>`;
-            }
-        }
-
-        function renderMyMatches() {
-            const container = document.getElementById('myMatchesContainer');
-            container.innerHTML = '';
-            
-            let count = 0;
-            const now = new Date().getTime();
-
-            matchesData.forEach(match => {
-                if (joinedMatches[match.id]) {
-                    count++;
-                    const matchTime = new Date(match.startTime).getTime();
-                    const diffTime = matchTime - now;
-                    const tenMinutes = 10 * 60 * 1000;
-
-                    let roomInfoHTML = '';
-                    if (diffTime <= tenMinutes) {
-                        roomInfoHTML = `
-                            <div class="room-details-box">
-                                <span>Room ID: <b>${match.roomId}</b></span>
-                                <span>Pass: <b>${match.roomPass}</b></span>
-                            </div>
-                        `;
-                    } else {
-                        roomInfoHTML = `
-                            <div class="room-details-box">
-                                <span>Room ID: <b>Will be available 10 mins before match</b></span>
-                            </div>
-                        `;
-                    }
-
-                    container.innerHTML += `
-                        <div class="match-card">
-                            <div class="match-top">
-                                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=200" alt="game">
-                                <div class="match-info">
-                                    <h4>${match.title}</h4>
-                                    <span>Status: <b style="color:green;">Joined ✅</b></span>
-                                </div>
-                            </div>
-                            <div class="match-stats">
-                                <div>${match.winPrize}<small>WIN PRIZE</small></div>
-                                <div>৳ ${match.entryFee}<small>ENTRY FEE</small></div>
-                                <div>${match.perKill}<small>PER KILL</small></div>
-                            </div>
-                            ${roomInfoHTML}
-                        </div>
-                    `;
-                }
-            });
-
-            if (count === 0) {
-                container.innerHTML = `<div class="no-element">You haven't joined any matches yet!</div>`;
-            }
-        }
-
-        window.saveCustomWinner = function() {
-            const matchId = document.getElementById('resultMatchSelect').value;
-            const winnerName = document.getElementById('customWinnerInput').value.trim();
-            if(!winnerName) { alert("Please enter winner name!"); return; }
-
-            customWinners[matchId] = winnerName;
-            localStorage.setItem("custom_winners", JSON.stringify(customWinners));
-            alert("Winner updated successfully!");
-            document.getElementById('customWinnerInput').value = '';
-            renderResults();
-        }
-
-        function renderResults() {
-            const container = document.getElementById('resultsContainer');
-            container.innerHTML = '';
-
-            matchesData.forEach(match => {
-                const winner = customWinners[match.id] || "Yet to be announced";
-                container.innerHTML += `
-                    <div class="match-card" style="background:#182238; color:#fff;">
-                        <h4 style="color:#00ffcc; margin-bottom:5px;">${match.title}</h4>
-                        <p style="font-size:11px; color:#94a3b8; margin-bottom:8px;">Prize Pool: ${match.winPrize}</p>
-                        <div style="background:rgba(0,255,204,0.1); border:1px solid #00ffcc; padding:8px; border-radius:6px; font-size:12px;">
-                            🏆 <b>Winner / Champion:</b> <span style="color:#00ffcc; font-weight:bold;">${winner}</span>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-
-        let selectedMatchToJoin = null;
-        let selectedCategoryToJoin = null;
-
-        window.handleJoinClick = function(matchId, category) {
-            let match = matchesData.find(m => m.id === matchId);
-            let currentJoined = matchJoinedCounts[matchId] || 0;
-
-            if (currentJoined >= match.maxSlots) {
-                alert("Sorry, slots are full!");
-                renderMatches(category);
-                return;
-            }
-
-            let userBal = getUserBalance();
-            if (userBal < match.entryFee) {
-                alert(`Insufficient balance! You need ৳ ${match.entryFee} to join this match.`);
-                openWalletModal();
-                return;
-            }
-
-            selectedMatchToJoin = matchId;
-            selectedCategoryToJoin = category;
-
-            document.getElementById('modalFeeInfo').innerText = `Entry Fee: ৳ ${match.entryFee} will be deducted from your wallet.`;
-
-            const container = document.getElementById('squadInputsContainer');
-            container.innerHTML = '';
-
-            if (category === "BR Match") {
-                document.getElementById('modalTitleText').innerText = "⚔️ Enter Squad Players Details (4 Players)";
-                document.getElementById('teamNameGroup').style.display = 'block';
-                for(let i = 1; i <= 4; i++) {
-                    container.innerHTML += `
-                        <div class="squad-input-group">
-                            <label>Player ${i} Details</label>
-                            <input type="text" id="p_name_${i}" placeholder="Player ${i} Name" style="margin-bottom:4px;">
-                            <input type="text" id="p_uid_${i}" placeholder="Player ${i} Free Fire UID">
-                        </div>
-                    `;
-                }
             } else {
-                document.getElementById('modalTitleText').innerText = "🎯 Enter Your Player Details (Single)";
-                document.getElementById('teamNameGroup').style.display = 'none';
-                container.innerHTML = `
-                    <div class="squad-input-group">
-                        <label>Player Details</label>
-                        <input type="text" id="p_name_1" placeholder="Your In-Game Name" style="margin-bottom:4px;">
-                        <input type="text" id="p_uid_1" placeholder="Your Free Fire UID">
-                    </div>
-                `;
+
+                progressText.textContent =
+                    formatSize(received) + " downloaded";
             }
-            document.getElementById('squadModal').style.display = 'flex';
         }
 
-        window.closeSquadModal = function() {
-            document.getElementById('squadModal').style.display = 'none';
-        }
-
-        document.getElementById('submitSquadBtn').addEventListener('click', () => {
-            let match = matchesData.find(m => m.id === selectedMatchToJoin);
-            let limit = (selectedCategoryToJoin === "BR Match") ? 4 : 1;
-
-            if(selectedCategoryToJoin === "BR Match") {
-                let teamName = document.getElementById('modalTeamName').value.trim();
-                if(!teamName) { alert("Please enter Team Name!"); return; }
-            }
-
-            for(let i = 1; i <= limit; i++) {
-                let name = document.getElementById(`p_name_${i}`).value.trim();
-                let uid = document.getElementById(`p_uid_${i}`).value.trim();
-                if(!name || !uid) {
-                    alert(`Please fill in Name and UID correctly!`);
-                    return;
-                }
-            }
-
-            let userBal = getUserBalance();
-            if(userBal < match.entryFee) {
-                alert("Insufficient balance!");
-                return;
-            }
-            updateUserBalance(userBal - match.entryFee);
-
-            document.getElementById('squadModal').style.display = 'none';
-            confirmJoinMatch(selectedMatchToJoin, selectedCategoryToJoin);
+        const blob = new Blob(chunks, {
+            type: contentType || "video/mp4"
         });
 
-        function confirmJoinMatch(matchId, category) {
-            if (joinedMatches[matchId]) {
-                alert("You have already joined this match!");
-                return;
-            }
+        const blobURL = URL.createObjectURL(blob);
 
-            joinedMatches[matchId] = true;
-            localStorage.setItem("joined_matches", JSON.stringify(joinedMatches));
+        const a = document.createElement("a");
+        a.href = blobURL;
+        a.download = currentName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
 
-            if (!matchJoinedCounts[matchId]) matchJoinedCounts[matchId] = 0;
-            matchJoinedCounts[matchId]++;
-            localStorage.setItem("match_joined_counts", JSON.stringify(matchJoinedCounts));
+        setTimeout(() => URL.revokeObjectURL(blobURL), 60000);
 
-            alert("Successfully joined the match! Check 'My Match' section.");
-            renderMatches(category);
+        progressBar.style.width = "100%";
+        progressText.textContent =
+            "Download completed • " + formatSize(blob.size);
+
+        setMessage("Your download is ready!", "#55e6a5");
+
+    } catch (error) {
+
+        if (error.name === "AbortError") {
+            setMessage("Download cancelled.");
+        } else {
+
+            setMessage(
+                error.message +
+                " Check whether the URL is a direct video link and the server allows CORS.",
+                "#ff8888"
+            );
+
+            progressText.textContent =
+                "Download could not be completed.";
         }
 
-        setInterval(() => {
-            const now = new Date().getTime();
-            matchesData.forEach(match => {
-                const matchTime = new Date(match.startTime).getTime();
-                const dist = matchTime - now;
+    } finally {
 
-                if (joinedMatches[match.id]) {
-                    const timerElem = document.getElementById(`timer_${match.id}`);
-                    if (timerElem) {
-                        if (dist > 0) {
-                            const hours = Math.floor(dist / (1000 * 60 * 60));
-                            const m = Math.floor((dist % (1000 * 60 * 60)) / (1000 * 60));
-                            const s = Math.floor((dist % (1000 * 60)) / 1000);
-                            timerElem.innerText = `STARTS IN - ${hours < 10 ? '0'+hours : hours}:${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
-                        } else {
-                            timerElem.innerText = "Match Started";
-                            timerElem.className = "match-action-btn started";
-                        }
-                    }
-                }
-            });
-        }, 1000);
+        downloadBtn.disabled = false;
+        downloadBtn.textContent = "↓ DOWNLOAD VIDEO";
+        downloadController = null;
 
-        window.showProfileInfo = function() {
-            if(!auth.currentUser) return;
-            const email = auth.currentUser.email;
-            const username = localStorage.getItem("username_" + email) || auth.currentUser.displayName || "Gamer";
-            const balance = getUserBalance();
-            document.getElementById('modalBodyContent').innerHTML = `▪ <span>Username:</span> ${username}<br>▪ <span>Email:</span> ${email}<br>▪ <span>Balance:</span> ৳ ${balance}`;
-            document.getElementById('profileModal').style.display = 'flex';
-        }
-        window.closeProfileModal = function() {
-            document.getElementById('profileModal').style.display = 'none';
-        }
+    }
+}
 
-        onAuthStateChanged(auth, (user) => {
-            const authSec = document.getElementById('auth-section');
-            const dash = document.getElementById('dashboard');
-            
-            if (user) {
-                authSec.style.display = 'none';
-                if(dash.style.display !== 'flex' && document.querySelectorAll('.sub-view[style*="flex"]').length === 0) {
-                    dash.style.display = 'flex';
-                }
-                updateUserBalance(getUserBalance());
-            } else {
-                authSec.style.display = 'flex';
-                dash.style.display = 'none';
-                hideAllSubViews();
-                mainContainer.classList.remove('active');
-            }
-        });
-    </script>
+urlInput.addEventListener("change", loadPreview);
+
+urlInput.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        loadPreview();
+    }
+});
+
+</script>
+
 </body>
 </html>
-
 
 
 
