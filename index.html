@@ -1,612 +1,370 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b14">
-<title>Rafi Downloader</title>
-
+<meta name="theme-color" content="#0b0b0d">
+<meta name="description" content="FF Tournament - official Android app download">
+<title>FF Tournament - Download</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: #080b14;
-    color: white;
-    font-family: Arial, sans-serif;
+  :root {
+    --bg: #0b0b0d;
+    --card: #16161b;
+    --card2: #1c1c23;
+    --line: #2a2a33;
+    --o1: #ffb300;
+    --o2: #ff6d00;
+    --txt: #f3f3f5;
+    --mut: #9b9ba8;
+    --green: #4caf50;
+    --red: #ff5252;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background:
+      radial-gradient(900px 500px at 50% -10%, rgba(255,140,0,.18), transparent 60%),
+      var(--bg);
+    color: var(--txt);
     min-height: 100vh;
-}
+    line-height: 1.55;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
-header {
-    padding: 22px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #202638;
-}
+  /* Top bar */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(11,11,13,.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .5px; }
+  .mini-logo {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--o1), var(--o2));
+    color: #000; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 900;
+  }
+  .top-btn {
+    text-decoration: none; color: #000; font-weight: 700; font-size: 14px;
+    background: linear-gradient(90deg, var(--o1), var(--o2));
+    padding: 9px 16px; border-radius: 12px;
+  }
 
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: #8b7bff;
-}
-
-.logo span {
-    color: white;
-}
-
-.status {
-    color: #55e6a5;
-    font-size: 12px;
-}
-
-main {
-    max-width: 750px;
-    margin: 65px auto;
-    padding: 20px;
-}
-
-.hero {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.hero h1 {
-    font-size: 38px;
-    margin-bottom: 13px;
-}
-
-.hero h1 span {
-    color: #8b7bff;
-}
-
-.hero p {
-    color: #929bad;
-    line-height: 1.7;
-    font-size: 14px;
-}
-
-.downloader {
-    background: #111725;
-    border: 1px solid #273149;
-    padding: 25px;
-    border-radius: 18px;
-}
-
-.input-title {
-    font-size: 14px;
-    margin-bottom: 12px;
-    color: #c6cce0;
-}
-
-.input-box {
-    display: flex;
-    background: #090e1a;
-    border: 1px solid #343e56;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-.input-box input {
-    flex: 1;
-    min-width: 0;
-    padding: 16px;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: white;
-    font-size: 14px;
-}
-
-.input-box button {
-    background: #7865ff;
-    color: white;
-    border: none;
-    padding: 0 18px;
-    cursor: pointer;
-}
-
-.download-btn {
-    width: 100%;
-    margin-top: 17px;
-    padding: 16px;
-    background: linear-gradient(90deg,#725cff,#a05cff);
-    border: none;
-    border-radius: 10px;
-    color: white;
-    font-weight: bold;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-}
-
-.preview {
-    display: none;
+  /* Hero */
+  .hero { text-align: center; padding: 70px 0 40px; position: relative; }
+  .glow {
+    position: absolute; left: 50%; top: 40px; transform: translateX(-50%);
+    width: 260px; height: 260px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,160,0,.35), transparent 70%);
+    filter: blur(20px); pointer-events: none;
+  }
+  .logo-big {
+    position: relative;
+    width: 110px; height: 110px; margin: 0 auto 22px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, var(--o1), var(--o2));
+    color: #000; font-size: 40px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 18px 50px rgba(255,140,0,.35);
+  }
+  .badge {
+    position: relative;
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    color: var(--o1); border: 1px solid rgba(255,179,0,.35);
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+    background: rgba(255,179,0,.08);
+  }
+  h1 {
+    position: relative;
+    font-size: clamp(34px, 7vw, 58px); font-weight: 900; letter-spacing: 1px;
+    background: linear-gradient(90deg, #fff, #ffd27a 50%, var(--o1));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lead {
+    position: relative;
+    color: var(--mut); font-size: 17px; max-width: 560px; margin: 16px auto 0;
+  }
+  .dl-btn {
+    position: relative;
+    display: inline-flex; align-items: center; gap: 12px;
+    margin-top: 32px; padding: 18px 34px;
+    border-radius: 18px; text-decoration: none; color: #000;
+    font-size: 18px; font-weight: 800;
+    background: linear-gradient(90deg, var(--o1), var(--o2));
+    box-shadow: 0 14px 40px rgba(255,140,0,.35);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .dl-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 46px rgba(255,140,0,.45); }
+  .dl-btn:active { transform: scale(.98); }
+  .dl-btn svg { width: 22px; height: 22px; }
+  .meta {
+    position: relative;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
     margin-top: 22px;
-    background: #090e1a;
-    padding: 15px;
-    border-radius: 12px;
-}
+  }
+  .chip {
+    font-size: 13px; color: #cfcfd8;
+    background: var(--card); border: 1px solid var(--line);
+    padding: 7px 14px; border-radius: 999px;
+  }
+  .chip b { color: var(--green); font-weight: 700; }
+  .warn {
+    position: relative;
+    max-width: 560px; margin: 22px auto 0;
+    background: rgba(255,82,82,.08); border: 1px solid rgba(255,82,82,.35);
+    color: #ffb4b4; font-size: 14px; border-radius: 14px; padding: 12px 16px;
+  }
 
-.preview video {
-    width: 100%;
-    max-height: 350px;
-    border-radius: 9px;
-    background: black;
-}
+  /* Sections */
+  section { padding: 44px 0; }
+  .sec-title { text-align: center; margin-bottom: 28px; }
+  .sec-title h2 { font-size: 28px; font-weight: 800; }
+  .sec-title p { color: var(--mut); margin-top: 6px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .feat {
+    background: linear-gradient(180deg, var(--card2), var(--card));
+    border: 1px solid var(--line); border-radius: 20px; padding: 22px;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .feat:hover { border-color: rgba(255,179,0,.4); transform: translateY(-3px); }
+  .ico {
+    width: 46px; height: 46px; border-radius: 14px;
+    background: rgba(255,179,0,.12); color: var(--o1);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+  }
+  .ico svg, .notice svg {
+    width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .feat h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .feat p { color: var(--mut); font-size: 14px; }
 
-.details {
-    margin-top: 12px;
-    color: #b9c1d4;
-    font-size: 13px;
-    line-height: 2;
-    overflow-wrap: anywhere;
-}
+  .steps { display: grid; gap: 14px; max-width: 640px; margin: 0 auto; }
+  .step {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px;
+  }
+  .num {
+    flex: 0 0 40px; height: 40px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--o1), var(--o2));
+    color: #000; font-weight: 900; display: flex; align-items: center; justify-content: center;
+  }
+  .step h4 { font-size: 16px; margin-bottom: 2px; }
+  .step p { color: var(--mut); font-size: 14px; }
 
-.progress-area {
-    display: none;
-    margin-top: 18px;
-}
+  .notice {
+    max-width: 640px; margin: 26px auto 0;
+    display: flex; gap: 14px; align-items: flex-start;
+    background: rgba(76,175,80,.07); border: 1px solid rgba(76,175,80,.35);
+    border-radius: 18px; padding: 18px;
+  }
+  .notice svg { color: var(--green); flex: 0 0 24px; }
+  .notice p { color: #cfe9d0; font-size: 14px; }
 
-.progress-bg {
-    height: 8px;
-    background: #283149;
-    border-radius: 20px;
-    overflow: hidden;
-}
+  .faq { max-width: 640px; margin: 0 auto; }
+  details {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+  }
+  summary {
+    cursor: pointer; font-weight: 700; list-style: none;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--o1); font-size: 22px; font-weight: 700; }
+  details[open] summary::after { content: "-"; }
+  details p { color: var(--mut); font-size: 14px; margin-top: 10px; }
 
-.progress-bar {
-    height: 100%;
-    width: 0%;
-    background: #8b7bff;
-    transition: width .2s;
-}
+  footer {
+    border-top: 1px solid var(--line); padding: 28px 0 40px; margin-top: 30px;
+    text-align: center; color: var(--mut); font-size: 14px;
+  }
+  footer a { color: var(--o1); text-decoration: none; font-weight: 700; }
+  footer .links { margin-top: 10px; display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
 
-.progress-text {
-    color: #aeb8ca;
-    font-size: 12px;
-    margin-top: 9px;
-}
-
-.message {
-    color: #aeb8ca;
-    font-size: 13px;
-    margin-top: 15px;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-}
-
-.features {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 12px;
-    margin-top: 25px;
-}
-
-.feature {
-    background: #111725;
-    border: 1px solid #273149;
-    padding: 18px 10px;
-    text-align: center;
-    border-radius: 12px;
-}
-
-.feature .icon {
-    font-size: 25px;
-    margin-bottom: 9px;
-}
-
-.feature h3 {
-    font-size: 13px;
-    margin-bottom: 6px;
-}
-
-.feature p {
-    font-size: 11px;
-    color: #8c96aa;
-    line-height: 1.5;
-}
-
-footer {
-    text-align: center;
-    padding: 30px 15px;
-    color: #778197;
-    font-size: 12px;
-}
-
-@media(max-width:550px) {
-    .hero h1 {
-        font-size: 29px;
-    }
-
-    .input-box {
-        flex-direction: column;
-    }
-
-    .input-box button {
-        padding: 13px;
-    }
-
-    .features {
-        grid-template-columns: 1fr;
-    }
-
-    main {
-        margin-top: 35px;
-    }
-}
+  @media (max-width: 480px) {
+    .hero { padding-top: 50px; }
+    .dl-btn { width: 100%; justify-content: center; padding: 18px; }
+  }
 </style>
 </head>
-
 <body>
 
 <header>
-    <div class="logo">RAFI <span>DOWNLOADER</span></div>
-    <div class="status">● ONLINE</div>
+  <div class="wrap nav">
+    <div class="brand"><span class="mini-logo">FF</span> FF TOURNAMENT</div>
+    <a class="top-btn" href="https://github.com/rraaffii38-wq/rafi-mods/releases/latest/download/app.apk" download>Download</a>
+  </div>
 </header>
 
 <main>
-
+  <div class="wrap">
     <div class="hero">
-        <h1>Video <span>Downloader</span></h1>
-        <p>
-            Paste your video URL and download your video easily.
-            Fast, simple and free.
-        </p>
+      <div class="glow"></div>
+      <div class="logo-big">FF</div>
+      <span class="badge">OFFICIAL APP</span>
+      <h1>FREE FIRE<br>TOURNAMENT</h1>
+      <p class="lead">Paid ar practice match e join koro. Room ID ar password match er 5 minute age app e dekha jabe, ar result ar point table ekhane.</p>
+
+      <a id="dlBtn" class="dl-btn" href="https://github.com/rraaffii38-wq/rafi-mods/releases/latest/download/app.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        <span>Download APK</span>
+      </a>
+
+      <div class="meta">
+        <span class="chip">Android <b>8.0+</b></span>
+        <span class="chip">Version <b>1.0</b></span>
+        <span class="chip">Free</span>
+      </div>
+
+      <p id="platformNote" class="warn" hidden>Ei app shudhu Android phone er jonno. Android phone theke ei page ta khulo.</p>
     </div>
+  </div>
 
-    <section class="downloader">
-
-        <div class="input-title">Enter Video URL</div>
-
-        <div class="input-box">
-            <input
-                type="url"
-                id="videoURL"
-                placeholder="Paste your video URL here..."
-            >
-            <button onclick="pasteURL()">PASTE</button>
+  <section>
+    <div class="wrap">
+      <div class="sec-title">
+        <h2>Ki ki pabe</h2>
+        <p>App er main feature gulo ek jaygay</p>
+      </div>
+      <div class="grid">
+        <div class="feat">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></div>
+          <h3>Paid Tournament</h3>
+          <p>Entry fee diye bora prize er match e join koro.</p>
         </div>
-
-        <button class="download-btn" id="downloadBtn"
-                onclick="startDownload()">
-            ↓ DOWNLOAD VIDEO
-        </button>
-
-        <div class="preview" id="preview">
-
-            <video id="videoPlayer" controls playsinline></video>
-
-            <div class="details">
-                <div id="fileName">File: Unknown</div>
-                <div id="fileSize">Size: Checking...</div>
-                <div id="fileType">Type: Unknown</div>
-            </div>
-
+        <div class="feat">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>Practice Tournament</h3>
+          <p>Free e practice match khele nijeke ready koro.</p>
         </div>
-
-        <div class="progress-area" id="progressArea">
-            <div class="progress-bg">
-                <div class="progress-bar" id="progressBar"></div>
-            </div>
-            <div class="progress-text" id="progressText">
-                Preparing download...
-            </div>
+        <div class="feat">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l3 3"/></svg></div>
+          <h3>Room ID & Password</h3>
+          <p>Match shuru hoar 5 minute age shudhu joined team er jonno dekha jabe.</p>
         </div>
-
-        <div class="message" id="message">
-            Supports direct video links such as MP4, WebM and MOV.
+        <div class="feat">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h2"/></svg></div>
+          <h3>Wallet</h3>
+          <p>Add money ar withdraw request, sob hisab ek jaygay.</p>
         </div>
-
-    </section>
-
-    <section class="features">
-
-        <div class="feature">
-            <div class="icon">⚡</div>
-            <h3>Fast Download</h3>
-            <p>Download supported videos easily.</p>
+        <div class="feat">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <h3>Result & Point Table</h3>
+          <p>Match shesh hole result, team er kill ar point table dekho.</p>
         </div>
-
-        <div class="feature">
-            <div class="icon">🎬</div>
-            <h3>Video Preview</h3>
-            <p>Preview your video before downloading.</p>
+        <div class="feat">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M18 16V11a6 6 0 0 0-12 0v5l-2 2h16zM10 21h4"/></svg></div>
+          <h3>Notification</h3>
+          <p>Notun match ar room ready hole notification pabe.</p>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="feature">
-            <div class="icon">🔒</div>
-            <h3>Simple & Private</h3>
-            <p>No account or login required.</p>
+  <section id="install">
+    <div class="wrap">
+      <div class="sec-title">
+        <h2>Install korbe kivabe</h2>
+        <p>Mattra 4 ta step</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <h4>Download APK e tap koro</h4>
+            <p>Upore ba niche er button e tap korle file download suru hobe.</p>
+          </div>
         </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <h4>File ta khulo</h4>
+            <p>Notification bar theke ba Downloads folder theke app.apk file ta khulo.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <h4>Install e tap koro</h4>
+            <p>"Install" button e tap koro. Jodi "Unknown source" ashe, tahole Allow koro.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <div>
+            <h4>Login koro</h4>
+            <p>Tomar account diye login koro. Email e 6 digit code ashbe, shei code diye dhuko.</p>
+          </div>
+        </div>
+      </div>
 
-    </section>
+      <div class="notice">
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        <p><b>Safety:</b> Shudhu ei official page theke download koro. Modified ba cracked copy install korle app oi phone e block hobe, ar account o block hote pare.</p>
+      </div>
+    </div>
+  </section>
 
+  <section>
+    <div class="wrap">
+      <div class="sec-title">
+        <h2>Prosno o uttor</h2>
+        <p>Common problem gulo</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Play Protect warning dekhale ki korbo?</summary>
+          <p>"More details" e tap kore "Install anyway" select koro. Ei app Play Store er baire theke ashe, tai eta dekhte pare.</p>
+        </details>
+        <details>
+          <summary>Unknown source allow korbo keno?</summary>
+          <p>Android er security er jonno browser theke apk install korte hole eta allow korte hoy. Settings &gt; Apps &gt; Install unknown apps theke browser ke Allow koro.</p>
+        </details>
+        <details>
+          <summary>Login er code email e ashe na keno?</summary>
+          <p>Spam folder check koro, 1-2 minute wait koro. Na ashle app er "Resend code" button e tap koro.</p>
+        </details>
+        <details>
+          <summary>Update korbo kivabe?</summary>
+          <p>Ei page theke abar download koro, tarpor file ta install koro. Account o data same thakbe.</p>
+        </details>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
-    © 2026 Rafi Downloader. All Rights Reserved.
+  <div class="wrap">
+    <div>FF Tournament &copy; <span id="year"></span></div>
+    <div class="links">
+      <a href="https://t.me/rafimods00" target="_blank" rel="noopener">Telegram Support</a>
+    </div>
+  </div>
 </footer>
 
 <script>
-
-const urlInput = document.getElementById("videoURL");
-const preview = document.getElementById("preview");
-const player = document.getElementById("videoPlayer");
-const message = document.getElementById("message");
-const downloadBtn = document.getElementById("downloadBtn");
-
-let currentURL = "";
-let currentName = "video";
-let currentSize = 0;
-let downloadController = null;
-
-function setMessage(text, color) {
-    message.textContent = text;
-    message.style.color = color || "#aeb8ca";
-}
-
-function formatSize(bytes) {
-    if (!bytes) return "Unknown";
-
-    const units = ["Bytes", "KB", "MB", "GB"];
-    let i = 0;
-
-    while (bytes >= 1024 && i < units.length - 1) {
-        bytes /= 1024;
-        i++;
-    }
-
-    return bytes.toFixed(2) + " " + units[i];
-}
-
-function getURL() {
-    try {
-        const url = new URL(urlInput.value.trim());
-
-        if (!["http:", "https:"].includes(url.protocol)) {
-            return null;
-        }
-
-        return url.href;
-    } catch (e) {
-        return null;
-    }
-}
-
-async function pasteURL() {
-    try {
-        urlInput.value = await navigator.clipboard.readText();
-        setMessage("URL pasted successfully!", "#55e6a5");
-        loadPreview();
-    } catch (e) {
-        setMessage("Please paste your URL manually.");
-    }
-}
-
-async function loadPreview() {
-
-    const url = getURL();
-
-    if (!url) {
-        setMessage("Please enter a valid video URL.", "#ff7777");
-        return;
-    }
-
-    currentURL = url;
-
-    const pathname = new URL(url).pathname;
-    currentName = decodeURIComponent(
-        pathname.split("/").pop() || "video"
-    );
-
-    if (!/\.(mp4|webm|mov|m4v|ogv)$/i.test(currentName)) {
-        currentName = "video";
-    }
-
-    player.src = url;
-    preview.style.display = "block";
-
-    document.getElementById("fileName").textContent =
-        "File: " + currentName;
-
-    document.getElementById("fileSize").textContent =
-        "Size: Checking...";
-
-    document.getElementById("fileType").textContent =
-        "Type: Checking...";
-
-    setMessage("Loading video preview...");
-
-    try {
-        const response = await fetch(url, {
-            method: "HEAD"
-        });
-
-        if (!response.ok) {
-            throw new Error("Metadata unavailable");
-        }
-
-        const size = response.headers.get("content-length");
-        const type = response.headers.get("content-type");
-
-        currentSize = Number(size) || 0;
-
-        document.getElementById("fileSize").textContent =
-            "Size: " + formatSize(currentSize);
-
-        document.getElementById("fileType").textContent =
-            "Type: " + (type || "Unknown");
-
-        setMessage("Video information loaded.", "#55e6a5");
-
-    } catch (e) {
-        document.getElementById("fileSize").textContent =
-            "Size: Not available";
-
-        document.getElementById("fileType").textContent =
-            "Type: Not available";
-
-        setMessage(
-            "Preview attempted. Server may block metadata access."
-        );
-    }
-}
-
-async function startDownload() {
-
-    const url = getURL();
-
-    if (!url) {
-        setMessage("Please enter a valid video URL.", "#ff7777");
-        return;
-    }
-
-    currentURL = url;
-
-    downloadBtn.disabled = true;
-    downloadBtn.textContent = "DOWNLOADING...";
-
-    const progressArea = document.getElementById("progressArea");
-    const progressBar = document.getElementById("progressBar");
-    const progressText = document.getElementById("progressText");
-
-    progressArea.style.display = "block";
-    progressBar.style.width = "0%";
-
-    setMessage("Connecting to video server...");
-
-    downloadController = new AbortController();
-
-    try {
-
-        const response = await fetch(url, {
-            signal: downloadController.signal
-        });
-
-        if (!response.ok) {
-            throw new Error("Server error: " + response.status);
-        }
-
-        const contentType =
-            response.headers.get("content-type") || "";
-
-        if (
-            contentType.includes("text/html") ||
-            contentType.includes("application/json")
-        ) {
-            throw new Error(
-                "This URL does not appear to be a direct video file."
-            );
-        }
-
-        const total = Number(
-            response.headers.get("content-length")
-        ) || 0;
-
-        const reader = response.body.getReader();
-
-        let received = 0;
-        let chunks = [];
-
-        while (true) {
-
-            const result = await reader.read();
-
-            if (result.done) break;
-
-            chunks.push(result.value);
-            received += result.value.length;
-
-            if (total > 0) {
-
-                const percent = Math.min(
-                    100,
-                    Math.round((received / total) * 100)
-                );
-
-                progressBar.style.width = percent + "%";
-
-                progressText.textContent =
-                    percent + "% • " +
-                    formatSize(received) + " / " +
-                    formatSize(total);
-
-            } else {
-
-                progressText.textContent =
-                    formatSize(received) + " downloaded";
-            }
-        }
-
-        const blob = new Blob(chunks, {
-            type: contentType || "video/mp4"
-        });
-
-        const blobURL = URL.createObjectURL(blob);
-
-        const a = document.createElement("a");
-        a.href = blobURL;
-        a.download = currentName;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-
-        setTimeout(() => URL.revokeObjectURL(blobURL), 60000);
-
-        progressBar.style.width = "100%";
-        progressText.textContent =
-            "Download completed • " + formatSize(blob.size);
-
-        setMessage("Your download is ready!", "#55e6a5");
-
-    } catch (error) {
-
-        if (error.name === "AbortError") {
-            setMessage("Download cancelled.");
-        } else {
-
-            setMessage(
-                error.message +
-                " Check whether the URL is a direct video link and the server allows CORS.",
-                "#ff8888"
-            );
-
-            progressText.textContent =
-                "Download could not be completed.";
-        }
-
-    } finally {
-
-        downloadBtn.disabled = false;
-        downloadBtn.textContent = "↓ DOWNLOAD VIDEO";
-        downloadController = null;
-
-    }
-}
-
-urlInput.addEventListener("change", loadPreview);
-
-urlInput.addEventListener("keydown", function(e) {
-    if (e.key === "Enter") {
-        loadPreview();
-    }
-});
-
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Android chhara onno device e note dekhabe
+  if (!/android/i.test(navigator.userAgent)) {
+    document.getElementById('platformNote').hidden = false;
+  }
+
+  // Download e click korle feedback
+  var dl = document.getElementById('dlBtn');
+  if (dl) {
+    dl.addEventListener('click', function () {
+      var label = dl.querySelector('span');
+      label.textContent = 'Download shuru hocche...';
+      setTimeout(function () { label.textContent = 'Download APK'; }, 4000);
+    });
+  }
 </script>
-
 </body>
 </html>
-
-
-
-
-
