@@ -2,808 +2,721 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>TOURVEX - Official Free Fire Tournament App</title>
+  <title>TANGAIL 1900 - Free Fire Tournament</title>
 
-<meta name="description" content="TOURVEX is the official Free Fire tournament app. Download the Android app, join paid and practice tournaments, check room ID, password, results and point tables.">
+  <meta name="description" content="Join TANGAIL 1900, your ultimate Free Fire tournament platform. Participate in paid and practice tournaments, check results, and compete with players.">
 
-<meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="keywords" content="TANGAIL 1900, Free Fire Tournament, Bangladesh Tournament, Free Fire, Gaming Tournament">
 
-<link rel="canonical" href="https://rraaffii38-wq.github.io/rafi-mods/">
-<link rel="icon" href="icon.png" type="image/png">
+  <meta name="author" content="TANGAIL 1900">
 
-<meta name="theme-color" content="#0b0b0d">
+  <meta name="google-site-verification" content="QHIjB3EkbMxf4-WUCN2Bar5tJnmj_X9EuwyCgXfB6Ek">
 
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="TOURVEX">
-<meta property="og:title" content="TOURVEX - Official Tournament App">
-<meta property="og:description" content="Download TOURVEX and join Free Fire tournaments. Check match details, results and point tables.">
-<meta property="og:url" content="https://rraaffii38-wq.github.io/rafi-mods/">
-<meta property="og:image" content="https://rraaffii38-wq.github.io/rafi-mods/og.png">
+  <link rel="canonical" href="https://rraaffii38-wq.github.io/rafi-mods/">
+  <link rel="icon" type="image/png" href="icon.png">
 
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TOURVEX - Official Tournament App">
-<meta name="twitter:description" content="Your Arena. Your Victory. Download TOURVEX.">
-<meta name="twitter:image" content="https://rraaffii38-wq.github.io/rafi-mods/og.png">
+  <meta property="og:title" content="TANGAIL 1900 - Free Fire Tournament">
+  <meta property="og:description" content="Your Arena. Your Victory. Join TANGAIL 1900 Free Fire Tournament.">
+  <meta property="og:image" content="https://rraaffii38-wq.github.io/rafi-mods/og.png">
+  <meta property="og:url" content="https://rraaffii38-wq.github.io/rafi-mods/">
+  <meta property="og:type" content="website">
 
-<meta name="google-site-verification" content="QHIjB3EkbMxf4-WUCN2Bar5tJnmj_X9EuwyCgXfB6Ek">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TANGAIL 1900">
+  <meta name="twitter:description" content="Your Arena. Your Victory.">
+  <meta name="twitter:image" content="https://rraaffii38-wq.github.io/rafi-mods/og.png">
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "TOURVEX",
-  "alternateName": "TOURVEX Free Fire Tournament",
-  "operatingSystem": "Android",
-  "applicationCategory": "GameApplication",
-  "description": "TOURVEX Free Fire tournament application for paid and practice matches, room details, results and point tables.",
-  "url": "https://rraaffii38-wq.github.io/rafi-mods/",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "BDT"
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TANGAIL 1900",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Android",
+    "description": "Free Fire tournament platform for Android users.",
+    "url": "https://rraaffii38-wq.github.io/rafi-mods/"
   }
-}
-</script>
+  </script>
 
-<style>
-:root {
-  --bg: #0b0b0d;
-  --card: #16161b;
-  --card2: #1c1c23;
-  --line: #2a2a33;
-  --o1: #ffb300;
-  --o2: #ff6d00;
-  --txt: #f3f3f5;
-  --mut: #9b9ba8;
-  --green: #4caf50;
-  --red: #ff5252;
-}
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-[hidden] {
-  display: none !important;
-}
+    body {
+      background: #090909;
+      color: #fff;
+      line-height: 1.6;
+    }
 
-html {
-  scroll-behavior: smooth;
-}
+    :root {
+      --orange: #ff6b00;
+      --orange2: #ff9d00;
+      --dark: #111;
+      --card: #171717;
+      --muted: #aaa;
+    }
 
-body {
-  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  background:
-    radial-gradient(900px 500px at 50% -10%, rgba(255,140,0,.18), transparent 60%),
-    var(--bg);
-  color: var(--txt);
-  min-height: 100vh;
-  line-height: 1.55;
-}
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-.wrap {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
 
-/* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9,9,9,.94);
+      border-bottom: 1px solid #292929;
+      backdrop-filter: blur(12px);
+    }
 
-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(11,11,13,.82);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-}
+    .navbar {
+      min-height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
 
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 64px;
-}
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  letter-spacing: .8px;
-  font-size: 17px;
-}
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #ff9d00, #ff4d00);
+      color: #111;
+      font-size: 15px;
+      font-weight: 900;
+    }
 
-.mini-logo {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--o1), var(--o2));
-  color: #000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: 900;
-}
+    .logo span {
+      color: var(--orange);
+    }
 
-.top-btn {
-  text-decoration: none;
-  color: #000;
-  font-weight: 700;
-  font-size: 14px;
-  background: linear-gradient(90deg, var(--o1), var(--o2));
-  padding: 9px 16px;
-  border-radius: 12px;
-}
+    .nav-btn {
+      background: var(--orange);
+      color: #111;
+      padding: 10px 17px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 13px;
+    }
 
-/* Hero */
+    .hero {
+      padding: 85px 0 75px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at top, rgba(255,107,0,.18), transparent 60%),
+        #090909;
+    }
 
-.hero {
-  text-align: center;
-  padding: 70px 0 40px;
-  position: relative;
-}
+    .tag {
+      display: inline-block;
+      padding: 7px 14px;
+      background: rgba(255,107,0,.12);
+      border: 1px solid rgba(255,107,0,.35);
+      color: var(--orange2);
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
 
-.glow {
-  position: absolute;
-  left: 50%;
-  top: 40px;
-  transform: translateX(-50%);
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255,160,0,.35), transparent 70%);
-  filter: blur(20px);
-  pointer-events: none;
-}
+    .hero h1 {
+      font-size: clamp(38px, 8vw, 72px);
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
 
-.logo-big {
-  position: relative;
-  width: 110px;
-  height: 110px;
-  margin: 0 auto 22px;
-  border-radius: 30px;
-  background: linear-gradient(135deg, var(--o1), var(--o2));
-  color: #000;
-  font-size: 40px;
-  font-weight: 900;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 18px 50px rgba(255,140,0,.35);
-}
+    .hero h1 span {
+      color: var(--orange);
+    }
 
-.badge {
-  position: relative;
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  color: var(--o1);
-  border: 1px solid rgba(255,179,0,.35);
-  padding: 6px 14px;
-  border-radius: 999px;
-  margin-bottom: 18px;
-  background: rgba(255,179,0,.08);
-}
+    .hero h2 {
+      margin-top: 16px;
+      font-size: 19px;
+      color: #ddd;
+      font-weight: 500;
+    }
 
-h1 {
-  position: relative;
-  font-size: clamp(34px, 7vw, 58px);
-  font-weight: 900;
-  letter-spacing: 1px;
-  background: linear-gradient(90deg, #fff, #ffd27a 50%, var(--o1));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+    .hero p {
+      max-width: 600px;
+      margin: 15px auto 27px;
+      color: var(--muted);
+      font-size: 14px;
+    }
 
-.lead {
-  position: relative;
-  color: var(--mut);
-  font-size: 17px;
-  max-width: 560px;
-  margin: 16px auto 0;
-}
+    .buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
 
-.lead b {
-  color: var(--txt);
-}
+    .btn {
+      display: inline-block;
+      padding: 14px 23px;
+      border-radius: 9px;
+      font-weight: bold;
+      font-size: 14px;
+      transition: .2s;
+    }
 
-.dl-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 32px;
-  padding: 18px 34px;
-  border-radius: 18px;
-  text-decoration: none;
-  color: #000;
-  font-size: 18px;
-  font-weight: 800;
-  background: linear-gradient(90deg, var(--o1), var(--o2));
-  box-shadow: 0 14px 40px rgba(255,140,0,.35);
-  transition: transform .15s ease, box-shadow .15s ease;
-}
+    .btn:hover {
+      transform: translateY(-3px);
+    }
 
-.dl-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 46px rgba(255,140,0,.45);
-}
+    .btn-primary {
+      background: linear-gradient(135deg, #ff9d00, #ff5a00);
+      color: #111;
+      box-shadow: 0 5px 25px rgba(255,107,0,.2);
+    }
 
-.dl-btn:active {
-  transform: scale(.98);
-}
+    .btn-secondary {
+      border: 1px solid #444;
+      background: #171717;
+      color: white;
+    }
 
-.dl-btn svg {
-  width: 22px;
-  height: 22px;
-}
+    .section {
+      padding: 65px 0;
+    }
 
-.meta {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 22px;
-}
+    .section-title {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
 
-.chip {
-  font-size: 13px;
-  color: #cfcfd8;
-  background: var(--card);
-  border: 1px solid var(--line);
-  padding: 7px 14px;
-  border-radius: 999px;
-}
+    .section-title span {
+      color: var(--orange);
+    }
 
-.chip b {
-  color: var(--green);
-  font-weight: 700;
-}
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 35px;
+    }
 
-.warn {
-  position: relative;
-  max-width: 560px;
-  margin: 22px auto 0;
-  background: rgba(255,82,82,.08);
-  border: 1px solid rgba(255,82,82,.35);
-  color: #ffb4b4;
-  font-size: 14px;
-  border-radius: 14px;
-  padding: 12px 16px;
-}
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 17px;
+    }
 
-/* Sections */
+    .feature {
+      background: var(--card);
+      border: 1px solid #292929;
+      padding: 25px 20px;
+      border-radius: 13px;
+      transition: .25s;
+    }
 
-section {
-  padding: 44px 0;
-}
+    .feature:hover {
+      border-color: var(--orange);
+      transform: translateY(-4px);
+    }
 
-.sec-title {
-  text-align: center;
-  margin-bottom: 28px;
-}
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(255,107,0,.13);
+      color: var(--orange2);
+      font-size: 23px;
+      margin-bottom: 15px;
+    }
 
-.sec-title h2 {
-  font-size: 28px;
-  font-weight: 800;
-}
+    .feature h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
 
-.sec-title p {
-  color: var(--mut);
-  margin-top: 6px;
-  font-size: 15px;
-}
+    .feature p {
+      color: var(--muted);
+      font-size: 13px;
+    }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 16px;
-}
+    .download-box {
+      text-align: center;
+      background: linear-gradient(145deg, #1c140d, #151515);
+      border: 1px solid #63310d;
+      border-radius: 18px;
+      padding: 42px 20px;
+    }
 
-.feat {
-  background: linear-gradient(180deg, var(--card2), var(--card));
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 22px;
-  transition: border-color .2s ease, transform .2s ease;
-}
+    .download-box h2 {
+      font-size: 29px;
+      margin-bottom: 10px;
+    }
 
-.feat:hover {
-  border-color: rgba(255,179,0,.4);
-  transform: translateY(-3px);
-}
+    .download-box h2 span {
+      color: var(--orange);
+    }
 
-.ico {
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  background: rgba(255,179,0,.12);
-  color: var(--o1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 14px;
-}
+    .download-box p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
 
-.ico svg,
-.notice svg {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+    .download-note {
+      font-size: 12px;
+      color: #999;
+      margin-top: 16px;
+    }
 
-.feat h3 {
-  font-size: 17px;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
+    .steps {
+      max-width: 700px;
+      margin: auto;
+    }
 
-.feat p {
-  color: var(--mut);
-  font-size: 14px;
-}
+    .step {
+      display: flex;
+      gap: 15px;
+      background: var(--card);
+      border: 1px solid #292929;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 13px;
+    }
 
-.steps {
-  display: grid;
-  gap: 14px;
-  max-width: 640px;
-  margin: 0 auto;
-}
+    .step-number {
+      min-width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      background: var(--orange);
+      color: #111;
+      font-weight: 900;
+      border-radius: 50%;
+    }
 
-.step {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 18px;
-}
+    .step h3 {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
 
-.num {
-  flex: 0 0 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--o1), var(--o2));
-  color: #000;
-  font-weight: 900;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+    .step p {
+      font-size: 13px;
+      color: var(--muted);
+    }
 
-.step h4 {
-  font-size: 16px;
-  margin-bottom: 2px;
-}
+    .faq {
+      max-width: 750px;
+      margin: auto;
+    }
 
-.step p {
-  color: var(--mut);
-  font-size: 14px;
-}
+    details {
+      background: var(--card);
+      border: 1px solid #292929;
+      border-radius: 10px;
+      padding: 17px;
+      margin-bottom: 12px;
+    }
 
-.notice {
-  max-width: 640px;
-  margin: 26px auto 0;
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  background: rgba(76,175,80,.07);
-  border: 1px solid rgba(76,175,80,.35);
-  border-radius: 18px;
-  padding: 18px;
-}
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+    }
 
-.notice svg {
-  color: var(--green);
-  flex: 0 0 24px;
-}
+    details p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 12px;
+    }
 
-.notice p {
-  color: #cfe9d0;
-  font-size: 14px;
-}
+    .support {
+      text-align: center;
+      background: #111;
+      border-top: 1px solid #292929;
+      border-bottom: 1px solid #292929;
+    }
 
-.faq {
-  max-width: 640px;
-  margin: 0 auto;
-}
+    .support p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 10px 0 22px;
+    }
 
-details {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 16px 18px;
-  margin-bottom: 12px;
-}
+    footer {
+      padding: 28px 0;
+      text-align: center;
+      color: #888;
+      font-size: 12px;
+    }
 
-summary {
-  cursor: pointer;
-  font-weight: 700;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+    footer strong {
+      color: var(--orange);
+    }
 
-summary::-webkit-details-marker {
-  display: none;
-}
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%, 100px);
+      opacity: 0;
+      background: #222;
+      color: white;
+      border: 1px solid var(--orange);
+      padding: 12px 18px;
+      border-radius: 9px;
+      z-index: 200;
+      font-size: 13px;
+      transition: .3s;
+      text-align: center;
+      width: max-content;
+      max-width: 90%;
+    }
 
-summary::after {
-  content: "+";
-  color: var(--o1);
-  font-size: 22px;
-  font-weight: 700;
-}
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
 
-details[open] summary::after {
-  content: "-";
-}
+    @media(max-width:600px) {
+      .hero {
+        padding: 65px 0 55px;
+      }
 
-details p {
-  color: var(--mut);
-  font-size: 14px;
-  margin-top: 10px;
-}
+      .section {
+        padding: 48px 0;
+      }
 
-/* Footer */
+      .section-title {
+        font-size: 25px;
+      }
 
-footer {
-  border-top: 1px solid var(--line);
-  padding: 28px 0 40px;
-  margin-top: 30px;
-  text-align: center;
-  color: var(--mut);
-  font-size: 14px;
-}
+      .logo {
+        font-size: 16px;
+      }
 
-footer a {
-  color: var(--o1);
-  text-decoration: none;
-  font-weight: 700;
-}
-
-footer .links {
-  margin-top: 10px;
-  display: flex;
-  justify-content: center;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-
-@media (max-width: 480px) {
-  .hero {
-    padding-top: 50px;
-  }
-
-  .dl-btn {
-    width: 100%;
-    justify-content: center;
-    padding: 18px;
-  }
-}
-</style>
+      .nav-btn {
+        padding: 9px 12px;
+        font-size: 11px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
 <header>
-  <div class="wrap nav">
-    <div class="brand">
-      <span class="mini-logo">TV</span>
-      TOURVEX
-    </div>
-
-    <a class="top-btn"
-       href="https://github.com/user-attachments/files/36897035/app.zip"
-       download>
-       Download
+  <div class="container navbar">
+    <a href="#" class="logo">
+      <div class="logo-icon">T19</div>
+      <div>TANGAIL <span>1900</span></div>
     </a>
+
+    <a href="#download" class="nav-btn">DOWNLOAD APP</a>
   </div>
 </header>
 
 <main>
 
-<div class="wrap">
-  <div class="hero">
+  <section class="hero">
+    <div class="container">
 
-    <div class="glow"></div>
+      <div class="tag">🔥 THE ULTIMATE TOURNAMENT PLATFORM</div>
 
-    <div class="logo-big">TV</div>
+      <h1>TANGAIL <span>1900</span></h1>
 
-    <span class="badge">OFFICIAL APP</span>
-
-    <h1>TOURVEX</h1>
-
-    <p class="lead">
-      <b>Free Fire Tournament App</b> -
-      Join paid and practice matches. Room ID and password
-      will be available in the app 5 minutes before the match.
-      Check results and point tables here.
-    </p>
-
-    <a id="dlBtn"
-       class="dl-btn"
-       href="https://github.com/user-attachments/files/36897035/app.zip"
-       download>
-
-      <svg viewBox="0 0 24 24"
-           fill="none"
-           stroke="currentColor"
-           stroke-width="2.5"
-           stroke-linecap="round"
-           stroke-linejoin="round">
-        <path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>
-      </svg>
-
-      <span>Download APK</span>
-    </a>
-
-    <div class="meta">
-      <span class="chip">Android <b>8.0+</b></span>
-      <span class="chip">Version <b>1.0</b></span>
-      <span class="chip">Free download</span>
-    </div>
-
-    <p id="platformNote" class="warn" hidden>
-      This app is only for Android phones.
-      Please open this page on an Android device.
-    </p>
-
-  </div>
-</div>
-
-<section>
-  <div class="wrap">
-
-    <div class="sec-title">
-      <h2>What You Get</h2>
-      <p>Explore the main features of TOURVEX</p>
-    </div>
-
-    <div class="grid">
-
-      <div class="feat">
-        <div class="ico">
-          <svg viewBox="0 0 24 24">
-            <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>
-          </svg>
-        </div>
-        <h3>Paid Tournament</h3>
-        <p>Join competitive Free Fire matches with entry fees and prizes.</p>
-      </div>
-
-      <div class="feat">
-        <div class="ico">
-          <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="8"/>
-            <circle cx="12" cy="12" r="3"/>
-          </svg>
-        </div>
-        <h3>Practice Tournament</h3>
-        <p>Play practice matches and improve your Free Fire skills.</p>
-      </div>
-
-      <div class="feat">
-        <div class="ico">
-          <svg viewBox="0 0 24 24">
-            <circle cx="8" cy="15" r="4"/>
-            <path d="M11 12l9-9M17 6l3 3M14 9l3 3"/>
-          </svg>
-        </div>
-        <h3>Room ID & Password</h3>
-        <p>Room details are available for joined teams 5 minutes before matches.</p>
-      </div>
-
-      <div class="feat">
-        <div class="ico">
-          <svg viewBox="0 0 24 24">
-            <rect x="3" y="6" width="18" height="13" rx="2"/>
-            <path d="M3 10h18M16 14h2"/>
-          </svg>
-        </div>
-        <h3>Wallet</h3>
-        <p>Manage balance and withdrawal requests in one place.</p>
-      </div>
-
-      <div class="feat">
-        <div class="ico">
-          <svg viewBox="0 0 24 24">
-            <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
-          </svg>
-        </div>
-        <h3>Results & Point Table</h3>
-        <p>Check match results, team kills and point tables.</p>
-      </div>
-
-      <div class="feat">
-        <div class="ico">
-          <svg viewBox="0 0 24 24">
-            <path d="M18 16V11a6 6 0 0 0-12 0v5l-2 2h16zM10 21h4"/>
-          </svg>
-        </div>
-        <h3>Notifications</h3>
-        <p>Get updates about new matches and room availability.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="install">
-  <div class="wrap">
-
-    <div class="sec-title">
-      <h2>How to Install</h2>
-      <p>Follow these simple 4 steps</p>
-    </div>
-
-    <div class="steps">
-
-      <div class="step">
-        <div class="num">1</div>
-        <div>
-          <h4>Tap Download</h4>
-          <p>Tap the download button above or below to download the ZIP file.</p>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="num">2</div>
-        <div>
-          <h4>Extract ZIP File</h4>
-          <p>Open Downloads, extract app.zip and find the app.apk file inside.</p>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="num">3</div>
-        <div>
-          <h4>Install APK</h4>
-          <p>Open app.apk and follow Android's installation prompts. Only install an APK you trust.</p>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="num">4</div>
-        <div>
-          <h4>Login</h4>
-          <p>Login with your account and follow the app's verification instructions.</p>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="notice">
-      <svg viewBox="0 0 24 24">
-        <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/>
-        <path d="M9 12l2 2 4-4"/>
-      </svg>
+      <h2>Your Arena. Your Victory.</h2>
 
       <p>
-        <b>Safety:</b>
-        Download the app only from a source you trust.
-        Avoid modified or cracked copies.
-        Review Android security warnings before installing.
+        Welcome to TANGAIL 1900. Join tournaments,
+        compete with players, and experience the
+        excitement of competitive gaming.
       </p>
-    </div>
 
-  </div>
-</section>
+      <div class="buttons">
+        <a href="#download" class="btn btn-primary">
+          ⬇ DOWNLOAD APP
+        </a>
 
-<section>
-  <div class="wrap">
-
-    <div class="sec-title">
-      <h2>Frequently Asked Questions</h2>
-      <p>Common questions about TOURVEX</p>
-    </div>
-
-    <div class="faq">
-
-      <details>
-        <summary>Is TOURVEX free?</summary>
-        <p>Downloading and installing the app is free. Tournament entry conditions are shown inside the app.</p>
-      </details>
-
-      <details>
-        <summary>How can I join a Free Fire tournament?</summary>
-        <p>Login to the app, select Paid or Practice tournament, choose a room and follow the joining instructions.</p>
-      </details>
-
-      <details>
-        <summary>Why do I see a Play Protect warning?</summary>
-        <p>Android may show a security warning for apps installed outside Google Play. Review the warning and verify the APK source before proceeding.</p>
-      </details>
-
-      <details>
-        <summary>Why is an installation permission required?</summary>
-        <p>Android applies additional security controls to apps installed outside Google Play. Only install apps from trusted sources.</p>
-      </details>
-
-      <details>
-        <summary>Why can't I extract the ZIP file?</summary>
-        <p>Open your phone's Files app and select Extract or Unzip. You can also use a trusted archive manager.</p>
-      </details>
-
-      <details>
-        <summary>Why haven't I received my login code?</summary>
-        <p>Check your spam folder and wait a little. If the code does not arrive, try the Resend Code option.</p>
-      </details>
-
-      <details>
-        <summary>How can I update the app?</summary>
-        <p>Download the latest version from this website and follow the installation instructions. Check that the update is compatible with your existing app.</p>
-      </details>
+        <a href="https://t.me/rafimods00"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-secondary">
+          TELEGRAM SUPPORT
+        </a>
+      </div>
 
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <h2 class="section-title">
+        APP <span>FEATURES</span>
+      </h2>
+
+      <p class="section-subtitle">
+        Everything you need for your tournament experience.
+      </p>
+
+      <div class="features">
+
+        <div class="feature">
+          <div class="feature-icon">🏆</div>
+          <h3>Paid Tournament</h3>
+          <p>Explore paid tournament opportunities and compete with other players.</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">🎮</div>
+          <h3>Practice Tournament</h3>
+          <p>Enjoy practice matches and improve your tournament experience.</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">🔐</div>
+          <h3>Room ID & Password</h3>
+          <p>Access room information through the tournament app.</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">💰</div>
+          <h3>Wallet</h3>
+          <p>Check your available wallet information inside the app.</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">📊</div>
+          <h3>Results & Point Table</h3>
+          <p>View tournament results and team standings.</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">🔔</div>
+          <h3>Notifications</h3>
+          <p>Stay updated with important tournament announcements.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="container">
+
+      <div class="download-box">
+
+        <h2>GET <span>TANGAIL 1900</span></h2>
+
+        <p>
+          Download the Android app and explore
+          the tournament platform.
+        </p>
+
+        <a
+          href="https://github.com/user-attachments/files/36897035/app.zip"
+          class="btn btn-primary"
+          id="downloadBtn"
+          target="_blank"
+          rel="noopener noreferrer">
+          ⬇ DOWNLOAD APP
+        </a>
+
+        <div class="download-note">
+          Android App • ZIP Package
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <h2 class="section-title">
+        HOW TO <span>INSTALL</span>
+      </h2>
+
+      <p class="section-subtitle">
+        Follow these simple steps.
+      </p>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-number">1</div>
+          <div>
+            <h3>Download the App</h3>
+            <p>Tap the download button to get the ZIP package.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <div>
+            <h3>Extract the ZIP File</h3>
+            <p>Use a file manager to extract the downloaded ZIP package.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <div>
+            <h3>Find the APK</h3>
+            <p>Open the extracted folder and locate app.apk.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">4</div>
+          <div>
+            <h3>Install the App</h3>
+            <p>Review the installation prompt and install only if you trust the app source.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <h2 class="section-title">
+        FREQUENTLY ASKED <span>QUESTIONS</span>
+      </h2>
+
+      <p class="section-subtitle">
+        Some common questions about TANGAIL 1900.
+      </p>
+
+      <div class="faq">
+
+        <details>
+          <summary>What is TANGAIL 1900?</summary>
+          <p>
+            TANGAIL 1900 is a tournament platform
+            designed for competitive gaming.
+          </p>
+        </details>
+
+        <details>
+          <summary>Which devices are supported?</summary>
+          <p>
+            The application is designed for Android devices.
+          </p>
+        </details>
+
+        <details>
+          <summary>Where can I get support?</summary>
+          <p>
+            Visit our official Telegram support channel
+            for updates and assistance.
+          </p>
+        </details>
+
+        <details>
+          <summary>How can I join a tournament?</summary>
+          <p>
+            Download the app and check the available
+            tournament information.
+          </p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section support">
+    <div class="container">
+
+      <h2 class="section-title">
+        NEED <span>SUPPORT?</span>
+      </h2>
+
+      <p>
+        Join our Telegram channel for updates,
+        announcements and support.
+      </p>
+
+      <a
+        href="https://t.me/rafimods00"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary">
+        JOIN TELEGRAM
+      </a>
+
+    </div>
+  </section>
 
 </main>
 
 <footer>
-  <div class="wrap">
-
-    <div>
-      TOURVEX &copy;
-      <span id="year"></span>
-    </div>
-
-    <div class="links">
-      <a href="https://t.me/rafimods00"
-         target="_blank"
-         rel="noopener">
-         Telegram Support
-      </a>
-    </div>
-
-    <p style="margin-top:12px;font-size:12px;">
+  <div class="container">
+    <p>
+      © <span id="year"></span>
+      <strong>TANGAIL 1900</strong>.
+      All Rights Reserved.
+    </p>
+    <p style="margin-top:5px;">
       Your Arena. Your Victory.
     </p>
-
   </div>
 </footer>
 
+<div class="toast" id="toast">
+  Opening download link...
+</div>
+
 <script>
-document.getElementById('year').textContent =
-  new Date().getFullYear();
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
 
-// Android device notice
-if (!/android/i.test(navigator.userAgent)) {
-  document.getElementById('platformNote').hidden = false;
-}
+  const downloadBtn =
+    document.getElementById("downloadBtn");
 
-// Download feedback
-var dl = document.getElementById('dlBtn');
+  const toast =
+    document.getElementById("toast");
 
-if (dl) {
-  dl.addEventListener('click', function () {
-    var label = dl.querySelector('span');
+  downloadBtn.addEventListener("click", function() {
+    toast.classList.add("show");
 
-    label.textContent = 'Download starting...';
-
-    setTimeout(function () {
-      label.textContent = 'Download APK';
-    }, 4000);
+    setTimeout(function() {
+      toast.classList.remove("show");
+    }, 2500);
   });
-}
 </script>
 
 </body>
